@@ -43,59 +43,54 @@ impl Lexer {
         self.skip_whitespace();
 
         let validated_tok = match self.ch {
-            None => TokenType::Eof,
+            None => Token::Eof,
             Some(ch) => match ch {
                 '=' => {
                     if self.peek_char().is_some_and(|ch| ch == '=') {
                         self.read_char();
-                        TokenType::Eq
+                        Token::Eq
                     } else {
-                        TokenType::Assign
+                        Token::Assign
                     }
                 }
-                ';' => TokenType::Semicolon,
-                '(' => TokenType::LParen,
-                ')' => TokenType::RParen,
-                '{' => TokenType::LBrace,
-                '}' => TokenType::RBrace,
-                ',' => TokenType::Comma,
-                '+' => TokenType::Plus,
-                '-' => TokenType::Minus,
+                ';' => Token::Semicolon,
+                '(' => Token::LParen,
+                ')' => Token::RParen,
+                '{' => Token::LBrace,
+                '}' => Token::RBrace,
+                ',' => Token::Comma,
+                '+' => Token::Plus,
+                '-' => Token::Minus,
                 '!' => {
                     if self.peek_char().is_some_and(|ch| ch == '=') {
                         self.read_char();
-                        TokenType::NotEq
+                        Token::NotEq
                     } else {
-                        TokenType::Bang
+                        Token::Bang
                     }
                 }
-                '/' => TokenType::Slash,
-                '*' => TokenType::Asterisk,
-                '<' => TokenType::LT,
-                '>' => TokenType::GT,
+                '/' => Token::Slash,
+                '*' => Token::Asterisk,
+                '<' => Token::LT,
+                '>' => Token::GT,
                 _ => {
                     if ch.is_alphabetic() {
                         let literal = self.read_identifier();
                         let matching_keyword = lookup_ident(literal.clone());
-                        return Token {
-                            token_type: matching_keyword.unwrap_or(TokenType::Ident(literal)),
-                        };
+                        return matching_keyword.unwrap_or(Token::Ident(literal));
                     } else if ch.is_numeric() {
                         let number = self.read_number();
-                        return Token {
-                            token_type: TokenType::Int(number),
-                        };
+                        return Token::Int(number);
                     } else {
-                        TokenType::Illegal
+                        Token::Illegal
                     }
                 }
             },
         };
 
         self.read_char();
-        return Token {
-            token_type: validated_tok,
-        };
+
+        validated_tok
     }
 
     fn skip_whitespace(&mut self) {
@@ -167,7 +162,7 @@ if (5 < 10) {
 
         let mut lex = Lexer::new(input.into());
 
-        use TokenType::*;
+        use Token::*;
         let tests = vec![
             Let,
             Ident("five".into()),
@@ -247,9 +242,9 @@ if (5 < 10) {
             let tok = lex.next_token();
 
             assert_eq!(
-                tok.token_type, expected,
+                tok, expected,
                 "mismatch in token type. expected: {}, got: {}",
-                expected, tok.token_type
+                expected, tok
             );
         }
     }

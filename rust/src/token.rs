@@ -1,5 +1,5 @@
-#[derive(PartialEq, Debug)]
-pub enum TokenType {
+#[derive(PartialEq, Debug, Clone)]
+pub enum Token {
     Illegal,
     Eof,
 
@@ -35,9 +35,9 @@ pub enum TokenType {
     Return,
 }
 
-impl std::fmt::Display for TokenType {
+impl std::fmt::Display for Token {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        use TokenType::*;
+        use Token::*;
         let string: String = match self {
             Illegal => "ILLEGAL".into(),
             Eof => "EOF".into(),
@@ -78,19 +78,15 @@ impl std::fmt::Display for TokenType {
     }
 }
 
-pub fn lookup_ident(ident: String) -> Option<TokenType> {
+pub fn lookup_ident(ident: String) -> Option<Token> {
     match ident.as_str() {
-        "fn" => Some(TokenType::Functiom),
-        "let" => Some(TokenType::Let),
-        "true" => Some(TokenType::True),
-        "false" => Some(TokenType::False),
-        "if" => Some(TokenType::If),
-        "else" => Some(TokenType::Else),
-        "return" => Some(TokenType::Return),
+        "fn" => Some(Token::Functiom),
+        "let" => Some(Token::Let),
+        "true" => Some(Token::True),
+        "false" => Some(Token::False),
+        "if" => Some(Token::If),
+        "else" => Some(Token::Else),
+        "return" => Some(Token::Return),
         _ => None,
     }
-}
-
-pub struct Token {
-    pub token_type: TokenType,
 }

@@ -1,6 +1,6 @@
 use std::io::{stdin, stdout, Write};
 
-use crate::{lexer::Lexer, token::TokenType};
+use crate::{lexer::Lexer, token::Token};
 
 const PROMPT: &'static str = ">>";
 
@@ -21,8 +21,8 @@ pub fn start() {
         let mut lex = Lexer::new(line_input);
         let mut tok = lex.next_token();
 
-        while tok.token_type != TokenType::Eof {
-            println!("{}", tok.token_type);
+        while tok != Token::Eof {
+            println!("{}", tok);
             tok = lex.next_token();
         }
     }
